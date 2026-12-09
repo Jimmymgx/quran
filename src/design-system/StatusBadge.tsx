@@ -36,7 +36,7 @@ export function StatusBadge(props: Props) {
   if (props.kind === 'grade') {
     const t = gradeTier(props.score);
     tone = tierTone[t];
-    content = <>{gradeLabel[t]}{props.showScore && <span className="opacity-70"> · {num(props.score)}</span>}</>;
+    content = <>{gradeLabel[t]}{props.showScore && <span> · {num(props.score)}</span>}</>;
   } else if (props.kind === 'attendance') {
     [content, tone] = attendance[props.status];
   } else if (props.kind === 'halaqa') {

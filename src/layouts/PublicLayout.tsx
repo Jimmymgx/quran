@@ -100,7 +100,7 @@ export function PublicLayout({ children }: { children: ReactNode }) {
       <footer className="on-dark relative mt-0 overflow-hidden bg-primary-900">
         <div aria-hidden className="h-px bg-gradient-to-l from-transparent via-gold-500/80 to-transparent" />
         <IslamicPatternBg opacity={0.05} />
-        <img src="/brand/logo-mark-light.png" alt="" aria-hidden width={797} height={1200} loading="lazy" className="pointer-events-none absolute -bottom-10 left-[-3rem] hidden h-[26rem] w-auto opacity-[.06] md:block" />
+        <img src="/brand/logo-mark-light.webp" alt="" aria-hidden width={797} height={1200} loading="lazy" className="pointer-events-none absolute -bottom-10 left-[-3rem] hidden h-[26rem] w-auto opacity-[.06] md:block" />
         <div className="relative mx-auto grid max-w-page gap-10 px-4 py-14 md:grid-cols-12">
           <div className="md:col-span-4">
             <Logo variant="full" tone="light" size={150} />

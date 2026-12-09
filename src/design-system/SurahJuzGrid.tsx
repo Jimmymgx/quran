@@ -23,7 +23,7 @@ export function SurahJuzCell({ number, label, state, selected, onSelect }: CellP
       type="button"
       onClick={() => onSelect?.(number)}
       aria-pressed={selected}
-      aria-label={`${label ?? `الجزء ${number}`} - ${stateLabel[state]}`}
+      aria-label={`${label ?? `الجزء ${num(number)}`} - ${stateLabel[state]}`}
       className={`relative flex h-11 min-w-0 w-full flex-col items-center justify-center rounded-xl border text-sm font-bold transition ${styles[state]} ${selected ? 'ring-2 ring-accent ring-offset-2' : ''}`}
     >
       <span>{num(number)}</span>

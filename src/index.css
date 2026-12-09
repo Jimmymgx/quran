@@ -19,7 +19,7 @@
   .tnum { font-variant-numeric: tabular-nums; }
   :focus-visible { @apply outline-none shadow-ring; border-radius: 6px; }
   ::selection { background: #DDC69B; color: #083D30; }
-  input[type='range'] { accent-color: var(--c-primary); }
+  input[type='range'] { accent-color: var(--c-primary); min-height: 1.75rem; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
@@ -51,6 +51,17 @@
   .divider-ornament { @apply flex items-center gap-3 text-gold-500; }
   .divider-ornament::before, .divider-ornament::after { content: ''; @apply h-px flex-1 bg-gradient-to-l from-gold-300 to-transparent; }
   .divider-ornament::after { @apply bg-gradient-to-r; }
+}
+
+/* Slim scrollbar for dark surfaces: no track, no arrow buttons. */
+.scroll-on-dark { overscroll-behavior: contain; }
+.scroll-on-dark::-webkit-scrollbar { width: 6px; }
+.scroll-on-dark::-webkit-scrollbar-track { background: transparent; }
+.scroll-on-dark::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .16); border-radius: 99px; }
+.scroll-on-dark:hover::-webkit-scrollbar-thumb { background: rgba(221, 198, 155, .45); }
+/* Firefox only: in Chrome the standard properties would override the rules above and bring the arrows back */
+@supports not selector(::-webkit-scrollbar) {
+  .scroll-on-dark { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .2) transparent; }
 }
 
 /* ───────────── Motion system (see src/motion) ───────────── */

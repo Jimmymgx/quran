@@ -17,7 +17,10 @@ export function useInView<T extends Element>(opts: { margin?: string; threshold?
       { rootMargin: opts.margin ?? '0px 0px -8% 0px', threshold: opts.threshold ?? 0 },
     );
     io.observe(el);
-    return () => io.disconnect();
+    // printing or saving as PDF captures the whole page: show everything in its final state
+    const reveal = () => setSeen(true);
+    window.addEventListener('beforeprint', reveal);
+    return () => { io.disconnect(); window.removeEventListener('beforeprint', reveal); };
   }, [opts.margin, opts.threshold]);
   return [ref, seen];
 }

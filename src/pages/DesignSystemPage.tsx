@@ -8,14 +8,15 @@ import {
   num, pct, time12, type Column,
 } from '@/design-system';
 import { juzStates, levels, students, teachers } from '@/data/mockData';
+import { useTitle } from '@/components/useTitle';
 import type { MemorizationState, Student } from '@/types';
 
 const scale = (name: string, rows: [string, string][]) => ({ name, rows });
 const palette = [
   scale('الزمردي · Primary', [['50', '#F0F7F2'], ['100', '#E4F0E9'], ['600', '#23775B'], ['700', '#176149'], ['800', '#0F4C3A'], ['900', '#083D30']]),
-  scale('الذهبي · Gold', [['100', '#F7EFDF'], ['300', '#DDC69B'], ['500', '#C69C53'], ['700', '#A67C36']]),
-  scale('المحايدة · Neutral', [['canvas', '#F7F6F2'], ['warm', '#FCFBF8'], ['line', '#E3E7E1'], ['faint', '#8A958E'], ['muted', '#65716A'], ['ink', '#202923']]),
-  scale('الدلالية · Semantic', [['success', '#15803D'], ['warning', '#D97706'], ['danger', '#DC2626'], ['info', '#0284C7']]),
+  scale('الذهبي · Gold', [['100', '#F7EFDF'], ['300', '#DDC69B'], ['500', '#C69C53'], ['700', '#84611F']]),
+  scale('المحايدة · Neutral', [['canvas', '#F7F6F2'], ['warm', '#FCFBF8'], ['line', '#E3E7E1'], ['faint', '#646E68'], ['muted', '#59645D'], ['ink', '#202923']]),
+  scale('الدلالية · Semantic', [['success', '#126E36'], ['warning', '#96520A'], ['danger', '#B91C1C'], ['info', '#02669A']]),
 ];
 
 function Block({ id, title, note, children }: { id: string; title: string; note?: string; children: ReactNode }) {
@@ -30,6 +31,7 @@ function Block({ id, title, note, children }: { id: string; title: string; note?
 const nav = [['colors', 'الألوان'], ['type', 'الخطوط'], ['logo', 'الشعار'], ['actions', 'الأزرار والنماذج'], ['status', 'الحالات'], ['progress', 'التقدّم'], ['patterns', 'أنماط التركيب'], ['data', 'الجداول'], ['feedback', 'الحالات الفارغة']];
 
 export default function DesignSystemPage() {
+  useTitle('نظام التصميم');
   const [juz, setJuz] = useState<number | null>(28);
   const [section, setSection] = useState<'all' | 'boys' | 'girls'>('all');
   const [confirm, setConfirm] = useState(false);
@@ -46,7 +48,7 @@ export default function DesignSystemPage() {
   ];
 
   return (
-    <div className="mx-auto max-w-page px-4 pb-24">
+    <main className="mx-auto max-w-page px-4 pb-24">
       <header className="relative mt-6 overflow-hidden on-dark rounded-xl bg-primary-800 px-6 py-10 md:px-10">
         <IslamicPatternBg />
         <div className="relative flex flex-wrap items-center justify-between gap-6">
@@ -192,6 +194,6 @@ export default function DesignSystemPage() {
         </div>
         <ConfirmationDialog open={confirm} tone="danger" title="تأكيد نقل الطالب" description="سيُنقل الطالب إلى حلقة أخرى مع الاحتفاظ بسجله كاملًا. (عرض تجريبي)" confirmLabel="نقل الطالب" onConfirm={() => setConfirm(false)} onCancel={() => setConfirm(false)} />
       </Block>
-    </div>
+    </main>
   );
 }

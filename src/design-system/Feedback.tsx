@@ -1,11 +1,11 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { AlertTriangle, type LucideIcon, Inbox } from 'lucide-react';
 
-export function EmptyState({ icon: Icon = Inbox, title, description, action }: { icon?: LucideIcon; title: string; description?: string; action?: ReactNode }) {
+export function EmptyState({ icon: Icon = Inbox, title, description, action, heading: Heading = 'h3' }: { icon?: LucideIcon; title: string; description?: string; action?: ReactNode; /** use h1 when this is the whole page */ heading?: 'h1' | 'h3' }) {
   return (
     <div className="flex flex-col items-center px-6 py-12 text-center">
       <span className="grid h-12 w-12 place-items-center rounded-full bg-primary-100 text-primary-700"><Icon size={22} aria-hidden /></span>
-      <h3 className="mt-4 text-h3">{title}</h3>
+      <Heading className="mt-4 text-h3">{title}</Heading>
       {description && <p className="mt-1 max-w-sm text-body-sm text-ink-muted">{description}</p>}
       {action && <div className="mt-5">{action}</div>}
     </div>

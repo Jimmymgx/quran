@@ -3,7 +3,6 @@ import {
   LayoutDashboard, Lightbulb, ListTodo, Map, MessageCircle, NotebookPen, ScrollText, Settings, TrendingUp, Trophy, User,
   Users, Video, type LucideIcon,
 } from 'lucide-react';
-import { enrollmentRequests, exams } from '@/data/mockData';
 
 export type Role = 'admin' | 'teacher' | 'student' | 'parent';
 
@@ -15,8 +14,8 @@ export interface NavItem {
   summary: string;
   /** what the page will contain once its phase is built */
   planned: string[];
-  /** pending-items counter, derived from mock data */
-  badge?: number;
+  /** which pending-items counter to show, read live from the store */
+  badge?: 'applications' | 'exams';
   end?: boolean;
 }
 export interface NavGroup { label: string; items: NavItem[] }
@@ -27,9 +26,6 @@ export const roleMeta: Record<Role, { label: string; portal: string; user: strin
   student: { label: 'الطالب', portal: 'بوابة الطالب', user: 'أحمد محمد عبد الرحمن', sub: 'المستوى: التأسيسي', home: '/student', phase: 'R7' },
   parent: { label: 'ولي الأمر', portal: 'بوابة ولي الأمر', user: 'محمد عبد الرحمن', sub: 'ابنان مسجّلان', home: '/parent', phase: 'R8' },
 };
-
-const newApplications = enrollmentRequests.filter((r) => r.status === 'new').length;
-const pendingExams = exams.filter((e) => e.status === 'requested').length;
 
 export const navByRole: Record<Role, NavGroup[]> = {
   admin: [
@@ -43,8 +39,8 @@ export const navByRole: Record<Role, NavGroup[]> = {
       { to: '/admin/levels', label: 'المستويات والتقييم', icon: Layers, summary: 'المسار التعليمي ومعايير الدرجة.', planned: ['المستويات الخمسة', 'أوزان التقييم', 'معايير الانتقال'] },
     ] },
     { label: 'المتابعة', items: [
-      { to: '/admin/applications', label: 'طلبات التسجيل', icon: Inbox, badge: newApplications, summary: 'طلبات الالتحاق الواردة.', planned: ['مراجعة الطلب', 'تحديد موعد اختبار المستوى', 'القبول والإسناد'] },
-      { to: '/admin/exams', label: 'الاختبارات والترقيات', icon: ClipboardList, badge: pendingExams, summary: 'طلبات الاختبار واعتماد الانتقال.', planned: ['طلبات المعلمين', 'جدولة الاختبارات', 'اعتماد الترقية'] },
+      { to: '/admin/applications', label: 'طلبات التسجيل', icon: Inbox, badge: 'applications', summary: 'طلبات الالتحاق الواردة.', planned: ['مراجعة الطلب', 'تحديد موعد اختبار المستوى', 'القبول والإسناد'] },
+      { to: '/admin/exams', label: 'الاختبارات والترقيات', icon: ClipboardList, badge: 'exams', summary: 'طلبات الاختبار واعتماد الانتقال.', planned: ['طلبات المعلمين', 'جدولة الاختبارات', 'اعتماد الترقية'] },
       { to: '/admin/reports', label: 'التقارير', icon: FileBarChart, summary: 'تقارير الأداء والحضور.', planned: ['تقرير شهري', 'مقارنة المستويات', 'تصدير'] },
     ] },
     { label: 'النظام', items: [
@@ -63,7 +59,8 @@ export const navByRole: Record<Role, NavGroup[]> = {
       { to: '/teacher/grades', label: 'الدرجات', icon: TrendingUp, summary: 'تطور أداء طلابك.', planned: ['درجات التسميع', 'التغيّر خلال الشهر'] },
     ] },
     { label: 'المتابعة', items: [
-      { to: '/teacher/exams', label: 'طلبات الاختبار', icon: ClipboardList, badge: pendingExams, summary: 'رفع طلبات الاختبار ومتابعتها.', planned: ['طلب اختبار جديد', 'حالة الطلبات'] },
+      { to: '/teacher/exams', label: 'طلبات الاختبار', icon: ClipboardList, badge: 'exams', summary: 'رفع طلبات الاختبار ومتابعتها.', planned: ['طلب اختبار جديد', 'حالة الطلبات'] },
+      { to: '/teacher/messages', label: 'رسائل أولياء الأمور', icon: MessageCircle, summary: 'محادثات أولياء أمور طلابك.', planned: ['المحادثات', 'الرد'] },
       { to: '/teacher/notes', label: 'ملاحظاتي', icon: NotebookPen, summary: 'ملاحظاتك عن الطلاب.', planned: ['ملاحظات التجويد', 'توصيات لولي الأمر'] },
     ] },
   ],
@@ -71,6 +68,7 @@ export const navByRole: Record<Role, NavGroup[]> = {
     { label: 'رحلتي', items: [
       { to: '/student', end: true, label: 'الرئيسية', icon: Home, summary: 'واجب اليوم وحلقتك القادمة.', planned: ['واجب اليوم', 'الحلقة القادمة', 'خطة الأسبوع', 'آخر تقييم'] },
       { to: '/student/assignments', label: 'واجباتي', icon: ListTodo, summary: 'الحفظ الجديد والمراجعة.', planned: ['الحفظ الجديد', 'المراجعة القريبة والبعيدة', 'ما أُنجز'] },
+      { to: '/student/live', label: 'الحلقة المباشرة', icon: Video, summary: 'غرفة صفك (واجهة تجريبية).', planned: ['المشهد', 'المصحف المشترك'] },
       { to: '/student/map', label: 'خريطة الحفظ', icon: Map, summary: 'تقدمك في الأجزاء والسور.', planned: ['خريطة الأجزاء', 'تفاصيل الجزء'] },
     ] },
     { label: 'إنجازي', items: [

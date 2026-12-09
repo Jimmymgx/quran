@@ -9,10 +9,8 @@ export type ApplicationStatus = 'new' | 'exam_scheduled' | 'accepted' | 'rejecte
 export interface Level {
   id: string;
   name: string;
-  description: string;
-  juzFrom: number;
-  juzTo: number;
-  studentsCount: number;
+  objective: string;
+  criteria: string;
 }
 
 export interface Teacher {
@@ -20,9 +18,8 @@ export interface Teacher {
   name: string;
   section: Section;
   specialty: string;
-  ijazah: string;
-  studentsCount: number;
-  rating: number;
+  status: 'active' | 'invited';
+  email?: string;
   avatarColor: string;
 }
 
@@ -38,10 +35,15 @@ export interface Student {
   age: number;
   section: Section;
   levelId: string;
+  halaqaId: string;
   teacherId: string;
   parentId: string;
+  parentName: string;
+  joinedAt: string;
   totalJuz: number;
   avgGrade: number;
+  /** monthly average grade, oldest first */
+  gradeHistory: number[];
   attendanceRate: number;
   status: 'active' | 'needs_followup' | 'absent';
 }
@@ -53,25 +55,61 @@ export interface Halaqa {
   levelId: string;
   section: Section;
   type: SessionType;
-  day: string;
+  /** 0 = Saturday … 5 = Thursday */
+  days: number[];
   startTime: string;
   endTime: string;
-  status: HalaqaStatus;
-  studentIds: string[];
 }
 
-export interface RecitationSession {
+export interface AttendanceRecord {
+  studentId: string;
+  halaqaId: string;
+  date: string;
+  status: AttendanceStatus;
+}
+
+/** A verse range inside one surah. */
+export interface Passage {
+  surah: number;
+  fromAyah: number;
+  toAyah: number;
+}
+
+export interface RecitationSession extends Passage {
   id: string;
   studentId: string;
   teacherId: string;
   date: string;
-  surah: string;
-  fromAyah: number;
-  toAyah: number;
+  /** points out of each criterion's weight (50 / 25 / 15 / 10) */
   scores: { memorization: number; tajweed: number; makharij: number; commitment: number };
   total: number;
+  /** tajweed topics that need work */
+  tajweed: string[];
   errorNotes?: string;
-  nextHomework?: string;
+  homework?: Passage;
+}
+
+export interface TeacherNote {
+  id: string;
+  studentId: string;
+  teacherId: string;
+  date: string;
+  text: string;
+  /** written as a recommendation for the parent */
+  forParent: boolean;
+}
+
+/** One message in the thread between a student's parent and that student's teacher. */
+export interface Message {
+  id: string;
+  studentId: string;
+  teacherId: string;
+  from: 'parent' | 'teacher';
+  text: string;
+  date: string;
+  time: string;
+  /** seen by the side that did not write it */
+  read: boolean;
 }
 
 export interface Exam {
@@ -82,6 +120,9 @@ export interface Exam {
   date?: string;
   score?: number;
   status: ExamStatus;
+  requestedAt: string;
+  /** set when passing the exam moves the student to another level */
+  targetLevelId?: string;
 }
 
 export interface EnrollmentRequest {
@@ -95,11 +136,5 @@ export interface EnrollmentRequest {
   preferredSchedule: string;
   submittedAt: string;
   status: ApplicationStatus;
-}
-
-export interface SurahInfo {
-  number: number;
-  name: string;
-  ayahCount: number;
-  juz: number;
+  examDate?: string;
 }

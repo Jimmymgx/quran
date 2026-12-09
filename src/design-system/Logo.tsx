@@ -15,7 +15,7 @@ export function Logo({ variant = 'lockup', tone = 'default', size, className = '
   if (variant === 'full') {
     return (
       <img
-        src={`/brand/logo-full${light ? '-light' : ''}.png`} alt={`${BRAND.name} ${BRAND.tagline}`}
+        src={`/brand/logo-full${light ? '-light' : ''}.webp`} alt={`${BRAND.name} ${BRAND.tagline}`}
         className={`h-auto ${className}`} style={{ width: size ?? 220 }} width={797} height={1200} decoding="async"
       />
     );
@@ -23,7 +23,7 @@ export function Logo({ variant = 'lockup', tone = 'default', size, className = '
   const h = size ?? 40;
   const mark = (
     <img
-      src={`/brand/logo-mark${light ? '-light' : ''}.png`} alt={variant === 'mark' ? BRAND.name : ''} aria-hidden={variant !== 'mark'}
+      src={`/brand/logo-mark${light ? '-light' : ''}.webp`} alt={variant === 'mark' ? BRAND.name : ''} aria-hidden={variant !== 'mark'}
       className="w-auto shrink-0" style={{ height: h }} height={h} decoding="async"
     />
   );

@@ -1018,6 +1018,8 @@ Improve:
 
 ## PHASE R5 — ADMIN EXPERIENCE
 
+**Status: complete, awaiting approval.** All nine admin sections work against one shared demo data set and an in-memory store (`src/data/store.ts`): accepting an applicant creates a student, approving a promotion moves the student to a halaqa of the new level, counts and charts are derived, never typed in. Changes reset on reload. Quran metadata (surahs, juz boundaries, pages) is still deferred to the memorization phases. Do not begin R6 until approved.
+
 Continue the original Admin Portal implementation using the improved Design System.
 
 Include all previously specified features:
@@ -1034,6 +1036,8 @@ Include all previously specified features:
 
 ## PHASE R6 — TEACHER EXPERIENCE
 
+**Status: complete, awaiting approval.** Overview, recitation logger, students and 360° profiles, attendance, grades, exam requests and notes work on the shared demo store, so recitations, attendance and exam requests appear in the admin portal. Surah, juz and page metadata is generated from Tanzil (CC BY) in `src/data/quranMeta.ts`. The live classroom page waits for R9. Do not begin R7 until approved.
+
 Continue the original Teacher Portal implementation.
 
 Include:
@@ -1049,6 +1053,8 @@ Include:
 
 ## PHASE R7 — STUDENT EXPERIENCE
 
+**Status: complete, awaiting approval.** Home, assignments (suggested weekly plan), memorization map, evaluations, achievements, certificates and profile are calculated from the shared demo store, so teacher recitations and admin approvals appear for the student. The map assumes memorization starts at juz 30. Certificates are marked as demo samples. Do not begin R8 until approved.
+
 Continue the original Student Portal implementation.
 
 Include:
@@ -1063,6 +1069,8 @@ Include:
 
 ## PHASE R8 — PARENT EXPERIENCE
 
+**Status: complete, awaiting approval.** Child switcher, home, progress, attendance calendar, monthly reports, teacher recommendations and messaging are calculated from the shared demo store. A matching inbox was added to the Teacher Portal. Messaging is a front-end demo: nothing is sent to a server. Do not begin R9 until approved.
+
 Continue the original Parent Portal implementation.
 
 Include:
@@ -1075,6 +1083,8 @@ Include:
 - Safe messaging.
 
 ## PHASE R9 — LIVE CLASSROOM UI
+
+**Status: complete, awaiting approval.** Teacher classroom (simulated stage, shared Mushaf, controls, recitation queue, attendance, quick grading drawer) and a student view of the same session. No audio, video or meeting-service connection. Quran text is Tanzil Uthmani 1.1, verbatim, in `public/quran` (CC BY 3.0). Do not begin R10 until approved.
 
 Implement a web-based live classroom interface prototype.
 
@@ -1090,6 +1100,8 @@ Include:
 Do not falsely implement or claim actual Zoom integration.
 
 ## PHASE R10 — FINAL DESIGN & UX QUALITY PASS
+
+**Status: complete, awaiting approval.** Every route checked at all nine widths with axe-core, a button click test and screenshots. Fixed: blank screen on parent sign-in (missing Suspense), text contrast (gold 700, secondary text and status colours darkened from the §4.2 values to reach 4.5:1), structure and labelling errors, tab titles, small tap targets, dead juz squares in the homepage preview, phone layout of the child switcher. Not a substitute for testing with a screen reader or on real devices.
 
 Review the entire application.
 

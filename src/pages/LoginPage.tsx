@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, Eye, EyeOff, GraduationCap, Info, Shield, User, Users } from 'lucide-react';
 import { IslamicPatternBg, Logo, TextInput } from '@/design-system';
+import { useTitle } from '@/components/useTitle';
 import { roleMeta, type Role } from '@/layouts';
 
 const roles: { role: Role; icon: typeof Shield; hint: string }[] = [
@@ -12,6 +13,7 @@ const roles: { role: Role; icon: typeof Shield; hint: string }[] = [
 ];
 
 export default function LoginPage() {
+  useTitle('تسجيل الدخول');
   const [role, setRole] = useState<Role>('student');
   const [show, setShow] = useState(false);
   const [forgot, setForgot] = useState(false);
@@ -30,7 +32,7 @@ export default function LoginPage() {
         <p className="relative text-caption text-white/60">نسخة تجريبية: الدخول يتم دون خادم، وتُستخدم بيانات عرض فقط.</p>
       </aside>
 
-      <div className="flex items-center justify-center px-5 py-10 lg:col-span-7">
+      <main className="flex items-center justify-center px-5 py-10 lg:col-span-7">
         <form onSubmit={submit} className="hero-in w-full max-w-md [--d:120ms]" aria-labelledby="login-h">
           <Link to="/" className="mb-6 block lg:hidden" aria-label="المنارة"><Logo variant="lockup" size={44} /></Link>
           <h1 id="login-h" className="text-h1">تسجيل الدخول</h1>
@@ -64,7 +66,7 @@ export default function LoginPage() {
           </div>
 
           <div className="mt-3 flex items-center justify-between text-body-sm">
-            <label className="inline-flex items-center gap-2"><input type="checkbox" defaultChecked className="h-4 w-4 accent-primary-800" />تذكّرني</label>
+            <label className="inline-flex min-h-9 items-center gap-2"><input type="checkbox" defaultChecked className="h-4 w-4 accent-primary-800" />تذكّرني</label>
             <button type="button" className="link" onClick={() => setForgot(!forgot)} aria-expanded={forgot}>نسيت كلمة المرور؟</button>
           </div>
           {forgot && <p className="mt-3 flex gap-2 rounded-lg bg-info-soft p-3 text-body-sm text-info" role="status"><Info size={16} className="mt-0.5 shrink-0" aria-hidden />استعادة كلمة المرور غير مفعّلة في النسخة التجريبية؛ استخدم القيم المعبّأة للدخول.</p>}
@@ -73,7 +75,7 @@ export default function LoginPage() {
           <p className="mt-5 text-center text-body-sm text-ink-muted">طالب جديد؟ <Link to="/apply" className="link">قدّم طلب التحاق</Link></p>
           {role === 'teacher' && <p className="mt-3 text-center text-caption text-ink-faint">حسابات المعلمين تُنشأ بدعوة من الإدارة ولا يوجد تسجيل ذاتي.</p>}
         </form>
-      </div>
+      </main>
     </div>
   );
 }

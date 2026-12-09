@@ -12,3 +12,6 @@ export * from './Forms';
 export * from './Tabs';
 export * from './Reveal';
 export * from './Patterns';
+export * from './Modal';
+export * from './Toast';
+export * from './Charts';

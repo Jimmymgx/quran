@@ -56,7 +56,7 @@ export const levelDetails: LevelDetail[] = [
 
 export interface TeacherProfile { id: string; name: string; specialty: string; experience: string; levels: string[]; intro: string; bio: string; tone: string }
 export const teacherProfiles: TeacherProfile[] = [
-  { id: 't1', name: 'الشيخ عبد الرحمن محمود', specialty: 'التجويد وضبط الأداء', experience: '١٢ سنة', levels: ['البناء', 'الإتقان'], tone: '#0F4C3A',
+  { id: 't1', name: 'الشيخ عبد الرحمن محمود', specialty: 'التجويد وضبط الأداء', experience: '١٢ سنة', levels: ['التأسيسي', 'البناء', 'الإتقان'], tone: '#0F4C3A',
     intro: 'يركّز على الأداء المتقن وتصحيح أخطاء الأحكام بأسلوب هادئ.',
     bio: 'ملف تعريفي تجريبي. يتابع طلاب المستويات المتقدمة، ويعتمد على الملاحظات المكتوبة بعد كل تسميع ليعرف الطالب موضع التحسين بدقة.' },
   { id: 't2', name: 'الأستاذة مريم السالم', specialty: 'تحفيظ الناشئة', experience: '٨ سنوات', levels: ['التمهيدي', 'التأسيسي'], tone: '#A67C36',

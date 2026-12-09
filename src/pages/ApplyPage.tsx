@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Check, CheckCircle2, Info, Loader2 } from 'lucide-react';
 import { PublicLayout } from '@/layouts';
 import { SelectInput, TextArea, TextInput, num } from '@/design-system';
+import { useTitle } from '@/components/useTitle';
 import { levelDetails } from '@/data/siteContent';
 
 const steps = [
@@ -36,6 +37,7 @@ function validate(step: number, f: Form): Partial<Record<string, string>> {
 }
 
 export default function ApplyPage() {
+  useTitle('طلب الالتحاق');
   const [step, setStep] = useState(0);
   const [f, setF] = useState<Form>(init);
   const [errs, setErrs] = useState<Partial<Record<string, string>>>({});

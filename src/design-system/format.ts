@@ -10,3 +10,6 @@ export function time12(hhmm: string) {
   const hh = h % 12 === 0 ? 12 : h % 12;
   return `${num(hh)}:${arDigits.format(m).padStart(2, '٠')} ${suffix}`;
 }
+
+/** Arabic-insensitive matching: hamza forms, taa marbuta, alef maqsura and diacritics. */
+export const fold = (s: string) => s.replace(/[\u064B-\u0652\u0670\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\s+/g, ' ').trim();

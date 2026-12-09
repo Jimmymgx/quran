@@ -1,12 +1,10 @@
 import { useMemo, useState, type KeyboardEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Search } from 'lucide-react';
+import { fold } from '@/design-system';
 import { searchRecords, type SearchRecord } from '@/data/shellData';
 import { flatNav, type Role } from '../navConfig';
 import { usePopover } from './usePopover';
-
-/** Arabic-insensitive matching: hamza forms, taa marbuta, alef maqsura and diacritics. */
-const fold = (s: string) => s.replace(/[ً-ْٰـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\s+/g, ' ').trim();
 
 export function HeaderSearch({ role, autoFocus }: { role: Role; autoFocus?: boolean }) {
   const [q, setQ] = useState('');
@@ -16,7 +14,7 @@ export function HeaderSearch({ role, autoFocus }: { role: Role; autoFocus?: bool
 
   const all = useMemo<SearchRecord[]>(
     () => [...searchRecords(role), ...flatNav(role).map((n) => ({ label: n.label, kind: 'صفحة', to: n.to }))],
-    [role],
+    [role, open],
   );
   const needle = fold(q);
   const results = needle ? all.filter((r) => fold(`${r.label} ${r.meta ?? ''}`).includes(needle)).slice(0, 7) : [];

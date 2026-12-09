@@ -41,7 +41,8 @@ export default function LandingPage() {
       </section>
 
       {/* 2 · TRUST STRIP */}
-      <section aria-label="ما يميّز المنصة" className="border-b border-line bg-warm">
+      <section aria-labelledby="trust-h" className="border-b border-line bg-warm">
+        <h2 id="trust-h" className="sr-only">ما يميّز المنصة</h2>
         <Stagger as="ul" className="mx-auto grid max-w-page divide-y divide-line px-4 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x lg:divide-x-reverse">
           {trustItems.map((t) => {
             const I = trustIcons[t.icon];
