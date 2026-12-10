@@ -128,7 +128,7 @@ export default function Schedule() {
           <div className="flex flex-wrap gap-2">
             <button type="button" className="btn-ghost btn-sm" onClick={() => { setEditing(open.halaqa.id); setForm(true); setOpen(null); }}>تعديل الحلقة</button>
             {open.status !== 'completed' && (
-              <button type="button" className="btn-quiet btn-sm" onClick={() => { actions.toggleSession(open.halaqa.id, open.date); toast(open.status === 'cancelled' ? 'أُعيدت الجلسة' : 'أُلغيت هذه الجلسة فقط (تغيير تجريبي)'); setOpen(null); }}>
+              <button type="button" className="btn-quiet btn-sm" onClick={() => { actions.toggleSession(open.halaqa.id, open.date); toast(open.status === 'cancelled' ? 'أُعيدت الجلسة (تغيير تجريبي)' : 'أُلغيت هذه الجلسة فقط (تغيير تجريبي)'); setOpen(null); }}>
                 {open.status === 'cancelled' ? 'إعادة هذه الجلسة' : 'إلغاء هذه الجلسة'}
               </button>
             )}

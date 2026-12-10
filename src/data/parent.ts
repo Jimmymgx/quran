@@ -2,6 +2,7 @@
 import type { AttendanceRecord, Message, RecitationSession, Student, TeacherNote } from '@/types';
 import { addDays, DEMO_TODAY, fmtDay, fmtMonth } from './demoDate';
 import { attendanceRateOf } from './mockData';
+import { isGraded } from './selectors';
 
 /** Months the demo has attendance for, oldest first, as "YYYY-MM". */
 export const reportMonths = (() => {
@@ -54,7 +55,7 @@ export function attentionItems({ student, log, records, notes, messages, done }:
   const absences = records.filter((r) => r.status === 'absent' && r.date >= addDays(DEMO_TODAY, -14));
   if (absences.length) out.push({ id: 'absence', title: 'غياب خلال الأسبوعين الماضيين', detail: absences.map((r) => fmtDay(r.date)).join('، '), to: '/parent/attendance', urgent: true });
 
-  if (student.avgGrade && student.avgGrade < 75) out.push({ id: 'grade', title: 'متوسط التسميع يحتاج دعمًا', detail: 'يحسن التواصل مع المعلم للاتفاق على خطة مراجعة.', to: '/parent/progress', urgent: true });
+  if (isGraded(student) && student.avgGrade < 75) out.push({ id: 'grade', title: 'متوسط التسميع يحتاج دعمًا', detail: 'يحسن التواصل مع المعلم للاتفاق على خطة مراجعة.', to: '/parent/progress', urgent: true });
 
   const topics = log[0]?.tajweed ?? [];
   if (topics.length) out.push({ id: 'tajweed', title: 'موضع يحتاج تدريبًا', detail: `${topics.join('، ')}، من آخر تسميع`, to: '/parent/progress' });

@@ -6,6 +6,7 @@ import { DEMO_TODAY, fmtDay, fmtMonth, weekDays, dayIndex } from '@/data/demoDat
 import { attentionItems, compare, compareCount, monthReport, reportMonths } from '@/data/parent';
 import { homeworkKind } from '@/data/student';
 import { useChild } from './mine';
+import { isGraded } from '@/data/selectors';
 
 export default function Home() {
   const { child, name, halaqa, teacher, teacherWord, next, log, records, notes, messages, exams, done } = useChild();
@@ -34,8 +35,8 @@ export default function Home() {
           </div>
           <div className="bg-surface px-5 py-3">
             <dt className="text-caption text-ink-muted">متوسط التسميع</dt>
-            <dd className="tnum text-xl font-bold text-primary-800">{child.avgGrade ? `${num(child.avgGrade)} من ${num(100)}` : '—'}</dd>
-            {child.avgGrade > 0 && <dd className="mt-1"><StatusBadge kind="grade" score={child.avgGrade} /></dd>}
+            <dd className="tnum text-xl font-bold text-primary-800">{isGraded(child) ? `${num(child.avgGrade)} من ${num(100)}` : '—'}</dd>
+            {isGraded(child) && <dd className="mt-1"><StatusBadge kind="grade" score={child.avgGrade} /></dd>}
           </div>
           <div className="bg-surface px-5 py-3">
             <dt className="text-caption text-ink-muted">الحضور في الأسابيع الثمانية</dt>

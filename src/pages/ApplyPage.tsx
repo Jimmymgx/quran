@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Check, CheckCircle2, Info, Loader2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Info } from 'lucide-react';
 import { PublicLayout } from '@/layouts';
 import { SelectInput, TextArea, TextInput, num } from '@/design-system';
 import { useTitle } from '@/components/useTitle';
@@ -41,11 +41,10 @@ export default function ApplyPage() {
   const [step, setStep] = useState(0);
   const [f, setF] = useState<Form>(init);
   const [errs, setErrs] = useState<Partial<Record<string, string>>>({});
-  const [sending, setSending] = useState(false);
   const prevStep = useRef(0);
   const back = step < prevStep.current;
   useEffect(() => { prevStep.current = step; }, [step]);
-  const [ref, setRef] = useState<string | null>(null);
+  const [finished, setFinished] = useState(false);
   const set = <K extends keyof Form>(k: K, v: Form[K]) => { setF((p) => ({ ...p, [k]: v })); setErrs((p) => ({ ...p, [k]: undefined })); };
   const toggleDay = (d: string) => set('days', f.days.includes(d) ? f.days.filter((x) => x !== d) : [...f.days, d]);
 
@@ -62,20 +61,18 @@ export default function ApplyPage() {
     const e = validate(step, f); setErrs(e);
     if (Object.keys(e).length) return;
     if (step < 3) { setStep(step + 1); return; }
-    setSending(true);
-    setTimeout(() => { setSending(false); setRef(`MN-${String(Date.now()).slice(-6)}`); }, 900);
+    setFinished(true);
   };
 
-  if (ref) {
+  if (finished) {
     return (
       <PublicLayout>
         <div className="mx-auto max-w-xl px-4 py-16">
           <div className="card p-8 text-center">
-            <CheckCircle2 size={52} className="mx-auto text-success" aria-hidden />
-            <h1 className="mt-4 text-h1">تم تسجيل طلب الالتحاق</h1>
-            <p className="mt-2 text-ink-muted">طلب الطالب <b className="text-primary-800">{f.name}</b> جاهز للمراجعة. سيُحدَّد موعد اختبار تحديد المستوى بعد المراجعة.</p>
-            <p className="mt-5 inline-block rounded-lg bg-gold-100 px-4 py-2 text-body-sm">رقم الطلب التجريبي: <b className="tnum" dir="ltr">{ref}</b></p>
-            <p className="mt-4 flex items-start justify-center gap-2 text-caption text-ink-muted"><Info size={14} className="mt-0.5 shrink-0" aria-hidden />هذه نسخة تجريبية: لم يُرسل الطلب إلى أي خادم ولم تُحفظ بياناتك.</p>
+            <Info size={52} className="mx-auto text-gold-700" aria-hidden />
+            <h1 className="mt-4 text-h1">لم يُرسَل الطلب بعد</h1>
+            <p className="mt-2 text-ink-muted">اكتمل نموذج الطالب <b className="text-primary-800">{f.name}</b>، لكن استقبال طلبات الالتحاق يتطلب ربط المنصة بالخادم.</p>
+            <p className="mt-4 text-caption text-ink-muted">هذه نسخة تجريبية: لم تُرسل بياناتك ولم تُحفظ.</p>
             <div className="mt-6 flex justify-center gap-3"><Link to="/" className="btn-primary">العودة للرئيسية</Link><Link to="/login" className="btn-ghost">تسجيل الدخول</Link></div>
           </div>
         </div>
@@ -85,7 +82,7 @@ export default function ApplyPage() {
 
   return (
     <PublicLayout>
-      <div className="border-b border-line bg-warm"><div className="mx-auto max-w-page px-4 py-8"><p className="eyebrow">طلب التحاق</p><h1 className="mt-2 text-h1">ابدأ رحلة الحفظ</h1><p className="mt-1 text-ink-muted">أربع خطوات قصيرة. لا تستغرق أكثر من ثلاث دقائق.</p></div></div>
+      <div className="border-b border-line bg-warm"><div className="mx-auto max-w-page px-4 py-8"><p className="eyebrow">طلب التحاق</p><h1 className="mt-2 text-h1">ابدأ رحلة الحفظ</h1><p className="mt-1 text-ink-muted">أربع خطوات قصيرة. هذه نسخة تجريبية: لا تُستقبل الطلبات بعد.</p></div></div>
       <div className="mx-auto grid max-w-page gap-8 px-4 py-10 lg:grid-cols-12">
         <div className="lg:col-span-8">
           <ol className="mb-6 flex" aria-label="خطوات التسجيل">
@@ -138,8 +135,8 @@ export default function ApplyPage() {
             </>)}
 
             <div className="flex items-center justify-between border-t border-line pt-5">
-              <button type="button" className="btn-ghost" disabled={step === 0 || sending} onClick={() => setStep(step - 1)}><ArrowRight size={16} aria-hidden />السابق</button>
-              <button type="submit" className="btn-primary" disabled={sending}>{sending ? <><Loader2 size={16} className="animate-spin" aria-hidden />جارٍ الإرسال…</> : step === 3 ? 'إرسال الطلب' : <>التالي<ArrowLeft size={16} aria-hidden /></>}</button>
+              <button type="button" className="btn-ghost" disabled={step === 0} onClick={() => setStep(step - 1)}><ArrowRight size={16} aria-hidden />السابق</button>
+              <button type="submit" className="btn-primary">{step === 3 ? 'إتمام النموذج' : <>التالي<ArrowLeft size={16} aria-hidden /></>}</button>
             </div>
           </form>
         </div>
@@ -150,7 +147,7 @@ export default function ApplyPage() {
             <dl className="mt-3 divide-y divide-line text-body-sm">
               {summary.map(([k, v]) => <div key={k} className="flex justify-between gap-3 py-2.5"><dt className="text-ink-muted">{k}</dt><dd className={`text-left font-medium ${v ? '' : 'text-ink-faint'}`}>{v || '—'}</dd></div>)}
             </dl>
-            <p className="mt-3 text-caption text-ink-faint">لا تُحفظ البيانات في هذه النسخة التجريبية.</p>
+            <p className="mt-3 text-caption text-ink-faint">لا تُحفظ البيانات في هذه النسخة التجريبية ولا تُرسل.</p>
           </div>
         </aside>
       </div>

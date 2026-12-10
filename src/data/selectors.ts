@@ -47,8 +47,14 @@ export function enrollmentSeries(students: Student[], months = 8) {
 }
 
 export const average = (xs: number[]) => (xs.length ? Math.round(xs.reduce((a, b) => a + b, 0) / xs.length) : 0);
-/** Students that have at least one graded recitation. */
-export const graded = (students: Student[]) => students.filter((s) => s.avgGrade > 0);
+/** Whether a student has any graded recitation; their average can legitimately be 0. */
+export const isGraded = (s: Student) => s.gradeHistory.length > 0;
+export const graded = (students: Student[]) => students.filter(isGraded);
+/** Mean of the assessed students' averages, or undefined when nobody has been assessed. */
+export const gradeAverage = (students: Student[]) => {
+  const list = graded(students);
+  return list.length ? average(list.map((s) => s.avgGrade)) : undefined;
+};
 
 export function teacherLoad(teacherId: string, halaqat: Halaqa[], students: Student[]) {
   const mine = halaqat.filter((h) => h.teacherId === teacherId);

@@ -4,7 +4,7 @@ import { UserPlus } from 'lucide-react';
 import { Modal, SelectInput, StatusBadge, TextInput, num, pct, toast } from '@/design-system';
 import { PageHeader } from '@/layouts';
 import { actions } from '@/data/store';
-import { average, graded, teacherLoad } from '@/data/selectors';
+import { gradeAverage, teacherLoad } from '@/data/selectors';
 import type { Section, Teacher } from '@/types';
 import { daysText, levelName, sectionName, timeRange, useLookups } from '@/components/dashboard';
 
@@ -35,7 +35,7 @@ export default function Teachers() {
       <ul className="card divide-y divide-line">
         {shown.map((t) => {
           const load = teacherLoad(t.id, halaqat, students);
-          const grade = average(graded(load.students).map((s) => s.avgGrade));
+          const grade = gradeAverage(load.students);
           const taught = [...new Set(load.halaqat.map((h) => levelName(h.levelId)))];
           return (
             <li key={t.id} className="grid gap-3 px-4 py-4 sm:grid-cols-[1fr_auto] lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_auto_auto] lg:items-center lg:gap-6">
@@ -48,7 +48,7 @@ export default function Teachers() {
               </div>
               <p className="text-caption text-ink-muted">{t.status === 'invited' ? <StatusBadge kind="custom" tone="warning">دعوة لم تُقبل بعد</StatusBadge> : taught.length ? `المستويات: ${taught.join('، ')}` : 'لا حلقات مسندة'}</p>
               <dl className="flex gap-6 text-center">
-                {[['الطلاب', num(load.students.length)], ['الحلقات', num(load.halaqat.length)], ['متوسط الدرجة', grade ? pct(grade) : '—']].map(([k, v]) => (
+                {[['الطلاب', num(load.students.length)], ['الحلقات', num(load.halaqat.length)], ['متوسط الدرجة', grade === undefined ? '—' : pct(grade)]].map(([k, v]) => (
                   <div key={k}><dd className="tnum text-lg font-bold text-ink">{v}</dd><dt className="text-[11px] text-ink-muted">{k}</dt></div>
                 ))}
               </dl>

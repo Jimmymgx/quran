@@ -6,6 +6,7 @@ import { PageHeader } from '@/layouts';
 import { levels } from '@/data/mockData';
 import type { Student } from '@/types';
 import { StudentStatus, downloadCsv, levelName, sectionName, useLookups } from '@/components/dashboard';
+import { isGraded } from '@/data/selectors';
 
 const statusLabel: Record<Student['status'], string> = { active: 'منتظم', needs_followup: 'يحتاج متابعة', absent: 'كثير الغياب' };
 
@@ -33,14 +34,14 @@ export default function Students() {
     },
     { key: 'level', header: 'المستوى', value: (s) => levels.findIndex((l) => l.id === s.levelId), render: (s) => levelName(s.levelId) },
     { key: 'halaqa', header: 'الحلقة', className: 'hidden lg:table-cell', value: (s) => `${halaqaName(s.halaqaId)} ${teacherName(s.teacherId)}`, render: (s) => <>{halaqaName(s.halaqaId)}<span className="block text-caption text-ink-muted">{teacherName(s.teacherId)}</span></> },
-    { key: 'grade', header: 'متوسط الدرجة', value: (s) => s.avgGrade, render: (s) => (s.avgGrade ? <StatusBadge kind="grade" score={s.avgGrade} showScore /> : <span className="text-caption text-ink-faint">لم يُقيَّم</span>) },
+    { key: 'grade', header: 'متوسط الدرجة', value: (s) => s.avgGrade, render: (s) => (isGraded(s) ? <StatusBadge kind="grade" score={s.avgGrade} showScore /> : <span className="text-caption text-ink-faint">لم يُقيَّم</span>) },
     { key: 'attendance', header: 'الحضور', className: 'hidden md:table-cell', value: (s) => s.attendanceRate, render: (s) => <span className="tnum">{pct(s.attendanceRate)}</span> },
     { key: 'status', header: 'الحالة', className: 'hidden sm:table-cell', render: (s) => <StudentStatus status={s.status} /> },
   ], [halaqaName, teacherName]);
 
   const exportCsv = () => downloadCsv('students-demo.csv', [
     ['الطالب', 'العمر', 'القسم', 'المستوى', 'الحلقة', 'المعلم', 'متوسط الدرجة', 'الحضور %', 'الحالة'],
-    ...rows.map((s) => [s.name, s.age, sectionName[s.section], levelName(s.levelId), halaqaName(s.halaqaId), teacherName(s.teacherId), s.avgGrade || '', s.attendanceRate, statusLabel[s.status]]),
+    ...rows.map((s) => [s.name, s.age, sectionName[s.section], levelName(s.levelId), halaqaName(s.halaqaId), teacherName(s.teacherId), isGraded(s) ? s.avgGrade : '', s.attendanceRate, statusLabel[s.status]]),
   ]);
 
   const select = (k: (typeof filters)[number], label: string, options: [string, string][]) => (

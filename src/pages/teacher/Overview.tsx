@@ -5,6 +5,7 @@ import { PageHeader } from '@/layouts';
 import { Panel, StudentStatus, passageText, timeRange } from '@/components/dashboard';
 import { DEMO_TIME, DEMO_TODAY, dayIndex, fmtDate, fmtDay, weekDays } from '@/data/demoDate';
 import { currentSession, upcomingSessions, useMine } from './mine';
+import { isGraded } from '@/data/selectors';
 
 const day = (date: string) => (date === DEMO_TODAY ? 'اليوم' : weekDays[dayIndex(date)] ?? fmtDay(date));
 
@@ -99,7 +100,7 @@ export default function Overview() {
                   {followUp.map((s) => (
                     <li key={s.id}>
                       <Link to={`/teacher/students/${s.id}`} className="flex items-center justify-between gap-3 px-4 py-2.5 hover:bg-primary-50">
-                        <span className="min-w-0"><span className="block truncate text-body-sm font-semibold">{s.name}</span><span className="block text-caption text-ink-muted">الحضور {num(s.attendanceRate)}٪ · المتوسط {num(s.avgGrade)}</span></span>
+                        <span className="min-w-0"><span className="block truncate text-body-sm font-semibold">{s.name}</span><span className="block text-caption text-ink-muted">الحضور {num(s.attendanceRate)}٪ · المتوسط {isGraded(s) ? num(s.avgGrade) : '—'}</span></span>
                         <StudentStatus status={s.status} />
                       </Link>
                     </li>

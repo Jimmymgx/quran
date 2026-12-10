@@ -1,24 +1,18 @@
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Check, Save } from 'lucide-react';
-import { EmptyState, GRADE_WEIGHTS, SelectInput, StatusBadge, TextArea, num, toast } from '@/design-system';
+import { EmptyState, SelectInput, TextArea, num, toast } from '@/design-system';
 import { PageHeader } from '@/layouts';
 import { attendanceLabel, passageText } from '@/components/dashboard';
 import { DEMO_TODAY, fmtDay } from '@/data/demoDate';
 import { PassageFields } from '@/components/classroom/PassageFields';
+import { ScoreFields, ScoreTotal, useScores } from '@/components/classroom/ScoreFields';
 import { defaultPassage, suggestHomework } from '@/data/homework';
 import { tajweedRules } from '@/data/mockData';
 import { ayahCount, isValidRange } from '@/data/quranMeta';
 import { actions } from '@/data/store';
 import type { Passage, RecitationSession, Student } from '@/types';
 import { currentSession, upcomingSessions, useMine } from './mine';
-
-const criteria = [
-  { key: 'memorization', label: 'الحفظ' },
-  { key: 'tajweed', label: 'التجويد' },
-  { key: 'makharij', label: 'مخارج الحروف' },
-  { key: 'commitment', label: 'الالتزام' },
-] as const;
 
 export default function Recitation() {
   const { halaqat, students, recitations, attendance, cancelled } = useMine();
@@ -86,24 +80,27 @@ export default function Recitation() {
 
 function Form({ student, last, onSaved }: { student: Student; last?: RecitationSession; onSaved: () => void }) {
   const [passage, setPassage] = useState<Passage>(() => defaultPassage(last));
-  const [scores, setScores] = useState<RecitationSession['scores']>({ ...GRADE_WEIGHTS });
+  const rating = useScores();
   const [topics, setTopics] = useState<string[]>([]);
   const [note, setNote] = useState('');
   const [withHomework, setWithHomework] = useState(true);
   const [custom, setCustom] = useState<Passage | null>(null);
 
-  const total = Object.values(scores).reduce((a, b) => a + b, 0);
+  const { total } = rating;
   const passageOk = isValidRange(passage.surah, passage.fromAyah, passage.toAyah);
 
-  const { suggested, finishedSurah } = suggestHomework(passage, total);
-  const homework = custom ?? suggested;
+  // the suggestion depends on the grade, so there is none until every criterion is scored
+  const suggestion = total === undefined ? undefined : suggestHomework(passage, total);
+  const homework = custom ?? suggestion?.suggested;
   // after the last verse there is nothing to suggest, so no homework is set unless the teacher picks one
-  const unpicked = finishedSurah && !custom;
-  const assigned = withHomework && !unpicked;
+  const unpicked = !!suggestion?.finishedSurah && !custom;
+  const assigned = withHomework && !unpicked && !!homework;
   const homeworkOk = !assigned || isValidRange(homework.surah, homework.fromAyah, homework.toAyah);
   const again = last?.date === DEMO_TODAY;
 
   const save = () => {
+    const scores = rating.submit();
+    if (!scores) return;
     actions.logRecitation({ studentId: student.id, ...passage, scores, tajweed: topics, errorNotes: note.trim() || undefined, homework: assigned ? homework : undefined });
     toast(`سُجّل تسميع ${student.name} (تغيير تجريبي)`);
     onSaved();
@@ -130,14 +127,7 @@ function Form({ student, last, onSaved }: { student: Student; last?: RecitationS
 
         <fieldset>
           <legend className="mb-3 text-base font-bold text-primary-800">التقييم</legend>
-          <div className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
-            {criteria.map((c) => (
-              <label key={c.key} className="block">
-                <span className="flex justify-between text-body-sm"><span className="font-medium">{c.label}</span><span className="tnum text-ink-muted"><b className="text-primary-800">{num(scores[c.key])}</b> من {num(GRADE_WEIGHTS[c.key])}</span></span>
-                <input type="range" min={0} max={GRADE_WEIGHTS[c.key]} value={scores[c.key]} aria-label={c.label} onChange={(e) => setScores({ ...scores, [c.key]: Number(e.target.value) })} className="mt-2 w-full" />
-              </label>
-            ))}
-          </div>
+          <ScoreFields state={rating} className="grid gap-x-8 gap-y-4 sm:grid-cols-2" />
         </fieldset>
 
         <fieldset>
@@ -164,22 +154,23 @@ function Form({ student, last, onSaved }: { student: Student; last?: RecitationS
               <p className="text-body-sm text-gold-700">اكتملت السورة، ولن يُسجَّل واجب ما لم تختر المقطع التالي.</p>
               <button type="button" className="btn-ghost btn-sm" onClick={() => { const surah = Math.min(114, passage.surah + 1); setCustom({ surah, fromAyah: 1, toAyah: Math.min(10, ayahCount(surah)) }); }}>اختيار المقطع</button>
             </div>
-          ) : (
+          ) : homework ? (
             <>
               <PassageFields value={homework} onChange={setCustom} />
-              {!custom && <p className="mt-1 text-caption text-gold-700">{total < 70 ? 'مقترح: إعادة المقطع نفسه لأن الدرجة دون ٧٠.' : 'مقترح: متابعة الآيات التالية بالمقدار نفسه.'}</p>}
+              {!custom && total !== undefined && <p className="mt-1 text-caption text-gold-700">{total < 70 ? 'مقترح: إعادة المقطع نفسه لأن الدرجة دون ٧٠.' : 'مقترح: متابعة الآيات التالية بالمقدار نفسه.'}</p>}
             </>
+          ) : (
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-primary-50 px-3 py-2.5">
+              <p className="text-body-sm text-ink-muted">يظهر الواجب المقترح بعد تقييم جميع المعايير.</p>
+              <button type="button" className="btn-ghost btn-sm" onClick={() => setCustom(passage)}>اختيار المقطع الآن</button>
+            </div>
           ))}
         </fieldset>
         <p className="text-caption text-ink-faint">أسماء السور وأعداد الآيات وحدود الأجزاء والصفحات من بيانات مشروع Tanzil.net.</p>
       </div>
 
       <div className="sticky bottom-0 flex flex-wrap items-center justify-between gap-3 rounded-b-xl border-t border-line bg-warm px-4 py-3">
-        <p className="flex items-center gap-3">
-          <span className="text-body-sm text-ink-muted">الدرجة</span>
-          <span className="tnum text-2xl font-bold text-primary-800" data-testid="recitation-total">{num(total)}</span>
-          <StatusBadge kind="grade" score={total} />
-        </p>
+        <ScoreTotal state={rating} />
         <button type="submit" className="btn-primary" disabled={!passageOk || !homeworkOk}><Save size={16} aria-hidden />{again ? 'حفظ تسميع إضافي' : 'حفظ التسميع'}</button>
       </div>
     </form>

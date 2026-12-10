@@ -1125,6 +1125,31 @@ Check:
 
 Fix all identified visual regressions.
 
+## PHASE R10.1 — FINAL FRONTEND RELEASE HARDENING
+
+**Status: complete and approved.** Released together with the closure phase below.
+
+- **Scoring:** recitation scores start unassessed (no more default of 100). All four criteria are required; zero is a valid score and is shown differently from "لم يُقيَّم". Total and grade appear only when all four are scored. Weights and thresholds unchanged. Shared component `src/components/classroom/ScoreFields.tsx` is used by the recitation log and the live grading drawer. A student's "never assessed" state is now decided by `gradeHistory`, not by an average of 0.
+- **Assets:** removed `public/images/al-manara-assets.zip`, the duplicate `al-manara-assets/` folder and the 2.3 MB source PNG (3.9 MB to 0.6 MB). The ten live images are untouched. Three brand PNGs in `public/brand` are unused (the favicon uses `logo-mark.png`) and were left in place.
+- **Wording:** the apply form no longer fakes sending or shows a reference number; "secure messaging", live-online and certificate-download claims on the public site now match what exists. Demo toasts are labelled.
+- **Live classroom errors:** not reproduced in the application (production build: 24 of 24 loads clean). Slow or stalled loads come from the Google Fonts requests and from the dev server restarting when project files change. Fonts are still loaded from Google; self-hosting them is optional.
+- **About image:** capped to a width where the 1122 px file is sharp on tablets. On 2x desktop screens it is about 1.2x enlarged; a larger source file would fix that.
+- **Code:** removed the unused `recharts` dependency and the dead `planned` / `phase` navigation data; package renamed to `al-manara`. New document: `docs/backend-integration-readiness.md`.
+- **Not covered:** Firefox and Safari, screen readers and real devices; `npm audit` reports a development-server advisory in Vite 5 (not shipped to users).
+
+## PHASE R10.2 — FINAL FRONTEND CLOSURE & RELEASE
+
+**Status: frontend implementation complete.** No new features, no redesign, no backend work.
+
+- **Fonts:** Google Fonts links removed. Amiri (400, 700), Amiri Quran (400) and IBM Plex Sans Arabic (400, 500, 600, 700) are served from `public/fonts/` as the same WOFF2 builds (arabic and latin subsets, `font-display: swap`), declared in `src/fonts.css`. SIL OFL texts and notices are in `public/fonts/`. A check confirms no request leaves the app origin.
+- **Brand assets:** the three unused brand PNGs moved out of the served folder to `design-source/brand/`; `logo-mark.png` stays (favicon). Active assets untouched.
+- **Verification scripts:** moved from the scratchpad into `tests/` (unit, e2e, accessibility, visual), paths and ports made configurable, documented in `docs/testing-guide.md`.
+- **About image:** frame capped at 34 rem at every width so the 1122 px file is never enlarged beyond about 1.05x on 2x screens. Recommended replacement source: at least 1600×2000 (see `docs/visual-assets.md`).
+- **Dependencies:** advisories (Vite 5 dev server, and React Router 6 in the bundle) documented with affected ranges, relevance and upgrade paths in `docs/dependency-security.md`. Not upgraded.
+- **Backend handover:** `docs/backend-integration-readiness.md` completed with workflows and state transitions, endpoint list, mock-data architecture and a simulation-versus-production table.
+- **Remaining, outside the frontend:** the backend, authentication, real live-class integration, the dependency upgrades above, a higher-resolution About photo.
+
+
 ---
 
 # 16. COMPLETION STANDARDS

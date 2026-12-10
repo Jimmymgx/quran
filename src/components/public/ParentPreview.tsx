@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { AttendanceStatus } from '@/types';
-import { CalendarCheck, Lightbulb, MessageCircle, ShieldCheck } from 'lucide-react';
+import { CalendarCheck, Lightbulb, MessageCircle } from 'lucide-react';
 import { LinearSkillBar, StatusBadge, num } from '@/design-system';
 
 const children = [
@@ -49,7 +49,7 @@ export function ParentPreview() {
       </div>
 
       <div className="card p-4">
-        <p className="flex items-center gap-1.5 text-body-sm font-semibold"><MessageCircle size={15} className="text-primary-700" aria-hidden />رسائل آمنة <ShieldCheck size={14} className="text-success" aria-hidden /></p>
+        <p className="flex items-center gap-1.5 text-body-sm font-semibold"><MessageCircle size={15} className="text-primary-700" aria-hidden />رسائل المنصة</p>
         <div className="mt-3 space-y-2 text-body-sm" key={c.id + 'msg'}>
           {c.thread.map(([from, text]) => <p key={text} className={from === 'parent' ? 'max-w-[85%] rounded-lg rounded-tr-sm bg-primary-100 px-3 py-2' : 'mr-auto max-w-[85%] rounded-lg rounded-tl-sm bg-canvas px-3 py-2 ring-1 ring-line'}>{text}</p>)}
         </div>

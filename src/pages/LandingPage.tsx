@@ -58,7 +58,7 @@ export default function LandingPage() {
             eyebrow="عن المنصة" title="تعليم القرآن بمنهجية واضحة ومتابعة تصنع الفارق"
             actions={<Link to="/#journey" className="btn-ghost">كيف نعمل<ArrowLeft size={16} aria-hidden /></Link>}
             visual={
-              <div className="relative pb-6 sm:pb-0">
+              <div className="relative pb-6 sm:mx-auto sm:max-w-[34rem] sm:pb-0">
                 <Photo src="home/about" alt="معلّم يصحّح تلاوة طالب بهدوء أمام مصحف مفتوح في بيئة تعليمية دافئة" ratio="aspect-[4/5] sm:aspect-square lg:aspect-[4/5]" className="rounded-xl shadow-lift" position="object-[50%_70%] lg:object-center" parallax sizes="(min-width:1024px) 34rem, 92vw" />
                 <Reveal delay={450} className="card relative -mt-10 mx-3 p-4 shadow-lift sm:absolute sm:-bottom-8 sm:-left-3 sm:mx-0 sm:mt-0 sm:w-72">
                   <div className="flex items-start justify-between gap-3">
@@ -119,7 +119,7 @@ export default function LandingPage() {
               <p className="mt-4 text-ink-muted">حساب واحد يجمع أبناءك جميعًا. بدّل بينهم لترى حضور كل ابن وتقدّمه وتوصيات معلمه.</p>
             </Reveal>
             <Stagger as="dl" className="mt-6 divide-y divide-line border-y border-line text-body-sm">
-              {[['متابعة عدة أبناء', 'تنقّل سريع بين الأبناء من أعلى الصفحة.'], ['سجل الحضور', 'حاضر ومتأخر وغائب ومعذور بوضوح.'], ['تقرير شهري', 'نقاط القوة وما يحتاج تحسينًا ومهارات الشهر.'], ['مراسلة آمنة', 'تواصل مع المعلم دون تبادل أرقام هواتف.']].map(([t, d]) => (
+              {[['متابعة عدة أبناء', 'تنقّل سريع بين الأبناء من أعلى الصفحة.'], ['سجل الحضور', 'حاضر ومتأخر وغائب ومعذور بوضوح.'], ['تقرير شهري', 'نقاط القوة وما يحتاج تحسينًا ومهارات الشهر.'], ['مراسلة المعلم', 'تواصل داخل المنصة دون تبادل أرقام هواتف.']].map(([t, d]) => (
                 <div key={t} className="flex gap-4 py-3"><dt className="w-32 shrink-0 font-semibold text-primary-800">{t}</dt><dd className="text-ink-muted">{d}</dd></div>
               ))}
             </Stagger>

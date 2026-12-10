@@ -4,7 +4,7 @@ import { BarList, ColumnChart, gradeLabel, gradeTier, num, pct, type GradeTier }
 import { PageHeader } from '@/layouts';
 import { levels } from '@/data/mockData';
 import { useStore } from '@/data/store';
-import { average, graded, weeklyAttendance } from '@/data/selectors';
+import { average, graded, weeklyAttendance, gradeAverage } from '@/data/selectors';
 import { DEMO_TODAY, fmtDate } from '@/data/demoDate';
 import type { Section } from '@/types';
 import { Panel, StatStrip, downloadCsv, useLookups } from '@/components/dashboard';
@@ -20,7 +20,7 @@ export default function Reports() {
 
   const byLevel = levels.map((l) => {
     const of = list.filter((s) => s.levelId === l.id);
-    return { id: l.id, name: l.name, count: of.length, grade: average(graded(of).map((s) => s.avgGrade)), attendance: average(of.map((s) => s.attendanceRate)), followup: of.filter((s) => s.status !== 'active').length };
+    return { id: l.id, name: l.name, count: of.length, grade: gradeAverage(of), attendance: average(of.map((s) => s.attendanceRate)), followup: of.filter((s) => s.status !== 'active').length };
   }).filter((r) => r.count);
 
   const tiers = (['excellent', 'very_good', 'good', 'retry'] as GradeTier[]).map((t) => {
@@ -30,7 +30,7 @@ export default function Reports() {
 
   const exportCsv = () => downloadCsv('level-report-demo.csv', [
     ['المستوى', 'الطلاب', 'متوسط الدرجة', 'متوسط الحضور %', 'يحتاجون متابعة'],
-    ...byLevel.map((r) => [r.name, r.count, r.grade, r.attendance, r.followup]),
+    ...byLevel.map((r) => [r.name, r.count, r.grade ?? '', r.attendance, r.followup]),
   ]);
 
   return (
@@ -58,7 +58,7 @@ export default function Reports() {
                 {byLevel.map((r) => (
                   <tr key={r.id} className="border-t border-line">
                     <th scope="row" className="px-4 py-2.5 text-right font-semibold">{r.name}</th>
-                    <td className="tnum px-4 py-2.5">{num(r.count)}</td><td className="tnum px-4 py-2.5">{r.grade ? pct(r.grade) : '—'}</td>
+                    <td className="tnum px-4 py-2.5">{num(r.count)}</td><td className="tnum px-4 py-2.5">{r.grade === undefined ? '—' : pct(r.grade)}</td>
                     <td className="tnum px-4 py-2.5">{pct(r.attendance)}</td><td className="tnum px-4 py-2.5">{num(r.followup)}</td>
                   </tr>
                 ))}

@@ -3,7 +3,7 @@ import { BarList, DataTable, StatusBadge, gradeLabel, gradeTier, num, type Colum
 import { PageHeader } from '@/layouts';
 import { Panel, StatStrip, passageText } from '@/components/dashboard';
 import { DEMO_TODAY, addDays, fmtDay } from '@/data/demoDate';
-import { average, graded } from '@/data/selectors';
+import { average, graded, isGraded } from '@/data/selectors';
 import type { Student } from '@/types';
 import { useMine } from './mine';
 
@@ -19,7 +19,7 @@ export default function Grades() {
   const columns: Column<Student>[] = [
     { key: 'name', header: 'الطالب', value: (s) => s.name, render: (s) => <Link to={`/teacher/students/${s.id}`} className="font-semibold text-primary-800 hover:underline">{s.name}</Link> },
     { key: 'history', header: 'آخر أربعة أشهر', className: 'hidden md:table-cell', render: (s) => <span className="tnum text-ink-muted">{s.gradeHistory.map(num).join(' ← ') || '—'}</span> },
-    { key: 'avg', header: 'المتوسط', value: (s) => s.avgGrade, render: (s) => (s.avgGrade ? <StatusBadge kind="grade" score={s.avgGrade} showScore /> : <span className="text-ink-faint">—</span>) },
+    { key: 'avg', header: 'المتوسط', value: (s) => s.avgGrade, render: (s) => (isGraded(s) ? <StatusBadge kind="grade" score={s.avgGrade} showScore /> : <span className="text-ink-faint">—</span>) },
     {
       key: 'delta', header: 'التغيّر', value: (s) => s.avgGrade - previous(s),
       render: (s) => { const d = s.avgGrade - previous(s); return <span className={`tnum font-bold ${d > 0 ? 'text-success' : d < 0 ? 'text-danger' : 'text-ink-faint'}`}>{d === 0 ? '—' : `${d > 0 ? 'ارتفع' : 'انخفض'} ${num(Math.abs(d))}`}</span>; },

@@ -6,6 +6,7 @@ import { PageHeader } from '@/layouts';
 import { actions, useStore } from '@/data/store';
 import { DEMO_TODAY, fmtDate, fmtDay, fmtMonth } from '@/data/demoDate';
 import { AttendanceDots, passageText, Panel, StatStrip, StudentStatus, daysText, levelName, sectionName, timeRange, useLookups } from '@/components/dashboard';
+import { isGraded } from '@/data/selectors';
 
 const month = (back: number) => {
   const [y, m] = DEMO_TODAY.split('-').map(Number);
@@ -46,7 +47,7 @@ export default function StudentProfile() {
         <StatStrip items={[
           { label: 'المستوى', value: levelName(s.levelId) },
           { label: 'المحفوظ (أجزاء)', value: num(s.totalJuz), note: 'حسب سجل المعلم' },
-          { label: 'متوسط الدرجة', value: s.avgGrade ? pct(s.avgGrade) : '—' },
+          { label: 'متوسط الدرجة', value: isGraded(s) ? pct(s.avgGrade) : '—' },
           { label: 'الحضور', value: pct(s.attendanceRate), note: 'آخر ثمانية أسابيع' },
         ]} />
 

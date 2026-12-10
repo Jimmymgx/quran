@@ -5,7 +5,7 @@ import { ColumnChart, EmptyState, GRADE_WEIGHTS, LinearSkillBar, StatusBadge, nu
 import { PageHeader } from '@/layouts';
 import { AttendanceDots, Panel, StatStrip, StudentStatus, levelName, passageText } from '@/components/dashboard';
 import { DEMO_TODAY, fmtDate, fmtDay, fmtMonth } from '@/data/demoDate';
-import { average } from '@/data/selectors';
+import { average, isGraded } from '@/data/selectors';
 import { ExamRequestDialog, NoteDialog } from './dialogs';
 import { useMine } from './mine';
 
@@ -53,7 +53,7 @@ export default function StudentView() {
         <StatStrip items={[
           { label: 'المستوى', value: levelName(s.levelId) },
           { label: 'المحفوظ (أجزاء)', value: num(s.totalJuz), note: 'حسب سجل المعلم' },
-          { label: 'متوسط الدرجة', value: s.avgGrade ? num(s.avgGrade) : '—' },
+          { label: 'متوسط الدرجة', value: isGraded(s) ? num(s.avgGrade) : '—' },
           { label: 'الحضور', value: pct(s.attendanceRate), note: 'آخر ثمانية أسابيع' },
         ]} />
 

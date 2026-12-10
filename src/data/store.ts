@@ -6,6 +6,7 @@ import { useSyncExternalStore } from 'react';
 import type { AttendanceRecord, AttendanceStatus, EnrollmentRequest, Exam, Halaqa, Message, Passage, RecitationSession, Student, Teacher, TeacherNote } from '@/types';
 import { DEMO_TIME, DEMO_TODAY } from './demoDate';
 import * as seed from './mockData';
+import { isGraded } from './selectors';
 
 export type ActivityKind = 'application' | 'exam' | 'student' | 'teacher' | 'halaqa';
 export interface ActivityEntry { id: string; kind: ActivityKind; text: string; date: string }
@@ -160,7 +161,7 @@ export const actions = {
   logRecitation(r: Omit<RecitationSession, 'id' | 'date' | 'teacherId' | 'total'>) {
     const s = state.students.find((x) => x.id === r.studentId)!;
     const total = Object.values(r.scores).reduce((a, b) => a + b, 0);
-    const avgGrade = s.avgGrade ? Math.round((s.avgGrade * 3 + total) / 4) : total;
+    const avgGrade = isGraded(s) ? Math.round((s.avgGrade * 3 + total) / 4) : total;
     set({
       recitations: [{ ...r, id: uid('r'), date: DEMO_TODAY, teacherId: s.teacherId, total }, ...state.recitations],
       students: patchById(state.students, s.id, { avgGrade, gradeHistory: [...s.gradeHistory.slice(0, -1), avgGrade], status: seed.statusOf(avgGrade, s.attendanceRate) }),
@@ -174,7 +175,7 @@ export const actions = {
     const students = state.students.map((s) => {
       if (!marks[s.id]) return s;
       const attendanceRate = seed.attendanceRateOf(attendance.filter((a) => a.studentId === s.id));
-      return { ...s, attendanceRate, status: seed.statusOf(s.avgGrade || 100, attendanceRate) };
+      return { ...s, attendanceRate, status: seed.statusOf(isGraded(s) ? s.avgGrade : 100, attendanceRate) };
     });
     const title = state.halaqat.find((x) => x.id === halaqaId)!.title;
     set({ attendance, students }, ['halaqa', `سُجّل حضور ${title}`]);

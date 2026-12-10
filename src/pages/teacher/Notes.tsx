@@ -51,7 +51,7 @@ export default function Notes() {
       {adding && <NoteDialog studentId={filter || undefined} onClose={() => setAdding(false)} />}
       {deleting && (
         <Modal title="حذف الملاحظة" description={deleting.text} tone="danger" submitLabel="حذف"
-          onClose={() => setDeleting(null)} onSubmit={() => { actions.deleteNote(deleting.id); toast('حُذفت الملاحظة'); }} />
+          onClose={() => setDeleting(null)} onSubmit={() => { actions.deleteNote(deleting.id); toast('حُذفت الملاحظة (تغيير تجريبي)'); }} />
       )}
     </>
   );

@@ -4,6 +4,7 @@ import { PageHeader } from '@/layouts';
 import { StudentStatus, levelName, passageText } from '@/components/dashboard';
 import type { Student } from '@/types';
 import { useMine } from './mine';
+import { isGraded } from '@/data/selectors';
 
 export default function Students() {
   const { students, halaqat, recitations, halaqaName } = useMine();
@@ -16,7 +17,7 @@ export default function Students() {
     { key: 'name', header: 'الطالب', value: (s) => s.name, render: (s) => <Link to={`/teacher/students/${s.id}`} className="font-semibold text-primary-800 hover:underline">{s.name}</Link> },
     { key: 'halaqa', header: 'الحلقة', className: 'hidden md:table-cell', value: (s) => halaqaName(s.halaqaId), render: (s) => <>{halaqaName(s.halaqaId)}<span className="block text-caption text-ink-muted">{levelName(s.levelId)}</span></> },
     { key: 'last', header: 'آخر تسميع', className: 'hidden xl:table-cell', render: (s) => { const r = latest(s.id); return r ? <span className="text-caption">{passageText(r)}</span> : <span className="text-ink-faint">—</span>; } },
-    { key: 'grade', header: 'المتوسط', value: (s) => s.avgGrade, render: (s) => <span className="tnum font-semibold">{s.avgGrade ? num(s.avgGrade) : '—'}</span> },
+    { key: 'grade', header: 'المتوسط', value: (s) => s.avgGrade, render: (s) => <span className="tnum font-semibold">{isGraded(s) ? num(s.avgGrade) : '—'}</span> },
     { key: 'attendance', header: 'الحضور', className: 'hidden sm:table-cell', value: (s) => s.attendanceRate, render: (s) => <span className="tnum">{pct(s.attendanceRate)}</span> },
     { key: 'status', header: 'الحالة', render: (s) => <StudentStatus status={s.status} /> },
   ];

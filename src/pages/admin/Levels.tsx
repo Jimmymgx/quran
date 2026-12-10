@@ -4,7 +4,7 @@ import { ArrowLeft } from 'lucide-react';
 import { GRADE_WEIGHTS, StatusBadge, gradeLabel, num, pct, weightedScore } from '@/design-system';
 import { PageHeader } from '@/layouts';
 import { levels } from '@/data/mockData';
-import { average, graded } from '@/data/selectors';
+import { gradeAverage } from '@/data/selectors';
 import { useStore } from '@/data/store';
 import { Panel, useLookups } from '@/components/dashboard';
 
@@ -23,7 +23,7 @@ export default function Levels() {
         <ol className="card divide-y divide-line">
           {levels.map((l, i) => {
             const list = students.filter((s) => s.levelId === l.id);
-            const grade = average(graded(list).map((s) => s.avgGrade));
+            const grade = gradeAverage(list);
             return (
               <li key={l.id} className="flex gap-4 p-4">
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-primary-800 text-body-sm font-bold text-gold-300">{num(i + 1)}</span>
@@ -33,7 +33,7 @@ export default function Levels() {
                   <p className="mt-1.5 text-caption"><b className="text-primary-800">معيار الانتقال:</b> {l.criteria}</p>
                   <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-caption text-ink-muted">
                     <span>{num(list.length)} طالبًا</span><span>{num(halaqat.filter((h) => h.levelId === l.id).length)} حلقات</span>
-                    {grade > 0 && <span>متوسط الدرجة {pct(grade)}</span>}
+                    {grade !== undefined && <span>متوسط الدرجة {pct(grade)}</span>}
                     <Link to={`/admin/students?level=${l.id}`} className="inline-flex min-h-8 items-center gap-1 font-semibold text-primary-700 hover:underline">طلاب المستوى<ArrowLeft size={13} aria-hidden /></Link>
                   </p>
                 </div>

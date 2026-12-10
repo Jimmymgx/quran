@@ -59,7 +59,7 @@ export default function Exams() {
                   {e.status === 'scheduled' && <><button type="button" className="btn-primary btn-sm" onClick={() => open('grade', e)}>رصد الدرجة</button><button type="button" className="btn-ghost btn-sm" onClick={() => open('schedule', e)}>تغيير الموعد</button></>}
                   {e.status === 'graded' && (passed
                     ? <button type="button" className="btn-primary btn-sm" onClick={() => open('approve', e)}>{e.targetLevelId ? 'اعتماد الانتقال' : 'اعتماد النتيجة'}</button>
-                    : <button type="button" className="btn-ghost btn-sm" onClick={() => { actions.retryExam(e.id); toast('أُعيد الاختبار إلى قائمة الانتظار'); }}>إعادة الاختبار</button>)}
+                    : <button type="button" className="btn-ghost btn-sm" onClick={() => { actions.retryExam(e.id); toast('أُعيد الاختبار إلى قائمة الانتظار (تغيير تجريبي)'); }}>إعادة الاختبار</button>)}
                 </div>
               </li>
             );
@@ -75,7 +75,7 @@ export default function Exams() {
       )}
       {dialog?.kind === 'grade' && (
         <Modal title="رصد درجة الاختبار" description={student(dialog.exam.studentId)?.name} onClose={() => setDialog(null)} submitLabel="رصد"
-          onSubmit={() => { actions.gradeExam(dialog.exam.id, Number(value)); toast('رُصدت الدرجة، وهي الآن بانتظار الاعتماد'); }}>
+          onSubmit={() => { actions.gradeExam(dialog.exam.id, Number(value)); toast('رُصدت الدرجة وهي بانتظار الاعتماد (تغيير تجريبي)'); }}>
           <TextInput label="الدرجة من ١٠٠" type="number" required min={0} max={100} step={1} inputMode="numeric" value={value} onChange={(e) => setValue(e.target.value)} />
         </Modal>
       )}
